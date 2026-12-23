@@ -1,4 +1,5 @@
 
+#include "schnitzel_lib.h"
 
 // ######################################################################
 //                      Platform Globals
@@ -64,7 +65,7 @@ bool platfrom_create_window(int width, int height,char* title)
         return false;
     }
 
-    int dwStyle = WS_OVERLAPPED;
+    int dwStyle = WS_OVERLAPPEDWINDOW;
     
     window = CreateWindowExA(0,title,
                                     title,
@@ -107,6 +108,13 @@ int main()
     {
         //Update
         platfrom_update_window();
+
+        SM_TRACE("TEXT");
+        SM_WARN("TEXT");
+        SM_ERROR("TEXT");
+
+        SM_ASSERT(false, "Assertion not Hit!");
+
     }
     return 0;
     
